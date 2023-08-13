@@ -1,0 +1,31 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+Generics Preliminaries
+  --Introduction to generics in Java
+  --Generic classes and type parameters
+  --Bounded type parameters
+  --Wildcards Generics
+    (Upper bounded, lower bounded, and unbounded)
+Generics in OOP Blocks
+  --Generic methods 
+  --Generic constructors and static methods
+  --Generic Class Heirarchies
+  --Overriding Methods in Generic Class
+  --Generic Interfaces
+Generic Types
+  --Bridge Methods and Their Role in Generic Type Safety
+  -- and Runtime Type Information
+  --Raw Types and Their Implications
+  --Type Erasure and Runtime Behavior of Generics
+  --Type inference
+  --Type Safety and Avoiding Unchecked Warnings
+  --Type Bounds and Multiple Type Parameters
+  --Type Parameter Naming Conventions and Best Practices
+  --Generic Type Constraints and Limitations
+Generics in High Level Practices
+  --Generic Enums and Annotations
+  --Generic collections: List, Set, and Map
+  --Generic Reflection
+  --Using Generics with Java Libraries and Frameworks
+  --Generic Programming and Algorithms
+

@@ -1,0 +1,64 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+JAVA FUNDAMENTALS
+A.Java Introduction and History
+   ---Programming before Java
+   ---Java History
+   ---Progression of Java
+   ---Know about creators and Gurus of Java
+   ---Object Oriented Programming philosophy in Java
+   ---Java Humming Words
+   ---Java Features
+   ---Java impact in IT industry
+   ---How Java shaped Internet world
+B.Java impact in various application domains
+   ---How Java serving needs of common Citizen of the world
+   ---Financial and Banking Industry
+   ---Critical impact on DBT schemes
+   ---Payment Gateways and UPI Transfers
+   ---Defenece Sector
+   ---Education Sector
+   ---OS and Cloud Platforms
+   ---Android OS,AOSP and Mobile Apps 
+   ---Core Product development
+   ---Secure Internet World
+   ---Healthcare Industry
+   ---IOT industry
+   ---Space and Research
+C.JDK Environment  
+  ---Java Development Kit
+  ---JDK,JRE and JVM
+  ---The JVM
+  ---First Java Program developement 
+D.Java Program Constructional Syntax 
+  ---Lexical Issues and Keywords
+  ---Data Types
+  ---Variables
+  ---Type Casting and Conversion
+  ---Operators
+E.Control Flow Statements
+  ---Introduction 
+  ---Conditional Statements 
+  ---if statement
+  ---switch statement
+  ---Looping Statements
+  ---while loop
+  ---do-while loop
+  ---for loop
+  ---for each loop 
+  ---Jumping Statements 
+G.Practice Programs on Conditional Statements
+  ---Practice Programs on Looping Statements
+  ---Practice Programs on Jumping Statements
+H.Arrays
+  ---Single Dimensional Arrays
+  ---Multi Dimensitional Arrays
+  ---Practice Programs on Arrays and Matrices
+I.String handling 
+  ---String class
+  ---StringBuffer class 
+  ---StringBuilder class
+
+
+    
+  

@@ -1,0 +1,27 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+A.Lamabda Expressions Basics
+  --Introduction to Lambda Expressions
+  --Java 8 Language Enhancements to Support Lambda Expressions
+  --Syntax and Structure of Lambda Expressions
+  --Lambda Expressions Vs Anonymous Inner classes
+  --Functional Interfaces
+  --Lambda Expressions Examples
+  --Lambda Expressions with Multiple Parameters
+  --Lambda Expressions with Return Values
+  --Method References and Constructor References
+  --Target Typing and Type Inference with Lambda Expressions
+  --Variable capture and effectively final variables
+B.Lambdas in Functional Programming 
+  --Functional Programming Concepts 
+    (Pure functions, immutability, and side effects)
+  --Higher-Order Functions and Functional Composition
+  --Stream API and Lambda Expressions
+C.Best Practices and Limitations 
+  --Functional Interfaces in the Java Standard Library
+  --Functional Programming Best Practices and Coding Patterns
+  --Lambda Expressions and Concurrency
+  --Debugging Lambda Expressions and Stack Traces
+  --Performance Considerations with Lambda Expressions
+  --Limitations and Constraints of Lambda Expressions
+  

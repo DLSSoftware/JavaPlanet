@@ -1,0 +1,43 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.util.logging package
+
+A.Exploring java.util.logging package
+B.Logging Basics
+  --Logger
+  --Handler
+  --Formatter
+  --Practice Programs on Logging
+C.Configuration
+  --LogManager
+  --LoggingMXBean
+D.Handlers and Formatters
+  --Basics of Handlers
+  --ConsoleHandler
+  --FileHandler
+  --SocketHandler
+  --StreamHandler
+  --Basics of Formatters
+  --Formatter
+  --SimpleFormatter
+  --XMLFormatter
+  --Practice Programs on Handlers
+E.Filtering and Logging Levels
+  --Filter
+  --Level
+F.Logging Configuration
+  --Logging configuration through properties files 
+  --Logging configuration through programmatically.
+G.Custom Loggers
+  --Creating loggers
+  --Practice Programs on Custom Loggers
+H.Logger Hierarchy
+  --Introduction to Heirarichal Logging
+  --Practice Program on Heirarichal Logging
+I.Logging Libraries
+  --Log4j
+  --sLF4J
+  --Practice Programs on Logging Libraries 
+
+
+

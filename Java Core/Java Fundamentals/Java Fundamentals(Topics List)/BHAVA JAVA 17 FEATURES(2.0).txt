@@ -1,0 +1,22 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+--Sealed Classes
+--Pattern Matching for switch
+--Foreign Function & Memory API (Incubator)
+--Enhanced Pseudo-Random Number Generators
+--Deprecate and Remove RMI Activation
+--Remove the Experimental AOT and JIT Compiler
+--Strongly Encapsulate JDK Internals
+--New macOS Rendering Pipeline
+--Enhanced JEP 394: Pattern Matching for instanceof
+--Enhanced JEP 395: Records (Standardized)
+--Enhanced JEP 338: Vector API (Incubator)
+--Enhanced JEP 387: Elastic Metaspace
+--Enhanced JEP 392: Packaging Tool
+--Enhanced JEP 336: Deprecate the Security Manager for Removal
+--Enhanced JEP 376: ZGC on macOS
+--Enhanced JEP 338: Unix-Domain Socket Channels
+--Enhanced JEP 400: UTF-8 by Default
+--Enhanced JEP 395: Sealed Classes (Preview)
+--Enhanced JEP 376: ZGC on Windows
+--Enhanced JEP 388: Windows/AArch64 Port

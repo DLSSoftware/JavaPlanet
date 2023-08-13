@@ -1,0 +1,32 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.text package
+
+A.Exploring java.text package
+B.Text Formatting and Display
+  --DecimalFormat
+  --ChoiceFormat
+  --MessageFormat
+  --DateFormat
+  --NumberFormat
+C.Collation and Sorting
+  --Collator
+  --RuleBasedCollator
+  --CollationKey
+D.Parsing Text
+  --DateFormat
+  --NumberFormat
+E.Text Normalization and Transformation
+  --Normalizer
+  --Normalizer.Form
+F.Text Boundary Detection
+  --BreakIterator
+G.Bidirectional Text Support
+  --Bidi
+H.Parsing and Formatting Custom Data
+  --Format
+  --DateFormatSymbols
+I.String Tokenization
+  --StringTokenizer
+
+

@@ -1,0 +1,81 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.io and java.nio packages
+
+Introduction to java.io and java.nio 
+   --Exploring java.io package
+   --Exploring java.nio package
+
+java.io package
+*****************
+A.Byte Streams
+  --InputStream
+  --OutputStream
+  --ByteArrayInputStream
+  --ByteArrayOutputStream
+  --DataInputStream
+  --DataOutputStream
+  --ObjectInputStream
+  --ObjectOutputStream
+  --PipedInputStream
+  --PipedOutputStream
+  --PrintStream
+  --Practice Programs on Byte Streams 
+B.Character Streams
+  --Reader
+  --Writer
+  --BufferedReader
+  --BufferedWriter
+  --InputStreamReader
+  --OutputStreamWriter
+  --Character Streams Vs Byte Streams
+  --Practice Programs on Charcter Streams
+C.Data Serialization
+  --Serializable
+  --Externalizable
+D.Piped I/O
+  --PipedReader
+  --PipedWriter
+E.File I/O
+  --File
+  --FileInputStream
+  --FileOutputStream
+  --FileReader
+  --FileWriter
+  --Practice Programs on File operations
+F.Console I/O
+  --Console
+
+java.nio package
+**************************
+A.Buffers
+  --Buffer
+  --Buffer classes Heirarchy
+  --ByteBuffer
+  --CharBuffer
+  --ShortBuffer
+  --IntBuffer
+  --LongBuffer
+  --FloatBuffer
+  --DoubleBuffer
+B.Channels
+  --Channel
+  --FileChannel
+  --SocketChannel and ServerSocketChannel
+C.Selectors
+  --Selector
+D.Files and FileSystem
+  --Files
+  --Path
+  --FileSystem
+E.Asynchronous and Non Blocking I/O
+  --Introduction
+  --CompletionHandler
+F.Some More java.nio classes
+  --ByteOrder
+  --CharSet
+  --MappedByteBuffer
+  
+
+
+

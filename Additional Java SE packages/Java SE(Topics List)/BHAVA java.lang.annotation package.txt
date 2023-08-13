@@ -1,0 +1,31 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.lang.annotation package
+
+A.Exploring java.lang.annotation package
+B.Annotations
+ --Annotation
+ --Annotation Types
+C.Meta-Annotations
+  --Retention
+  --Target
+  --Inherited
+D.Built-in Annotations
+  --Introduction
+  --Deprecated
+  --SuppressWarnings
+E.Element Type and RetentionPolicy enums
+  --ElementType
+  --RetentionPolicy
+F.Custom Annotations
+  --Introduction
+  --Practice Programs on Custom Annotations
+G.Annotation Exceptions
+  --Introduction to Annotation Exceptions
+  --Annotation Type Format Errors 
+  --Annotation Usage Errors
+  --AnnotationFormatError
+  --AnnotationTypeMismatchException
+  --IncompleteAnnotationException 
+
+

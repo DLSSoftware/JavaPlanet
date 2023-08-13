@@ -1,0 +1,54 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+A.Introduction to Exception Handling
+  --What is an Exception?
+  --Why do we need exception handling?
+  --Types of exceptions
+B.Java Exception Hierarchy
+  --Checked exceptions
+  --Unchecked exceptions
+  --Errors
+C.Handling Exceptions
+  --try-catch block
+  --Multiple catch blocks
+  --Nested try-catch blocks
+  --finally block
+  --Catching multiple exceptions
+  --Rethrowing exceptions
+  --Throwing Exceptions
+  --throw statement
+  --Creating custom exceptions
+  --Checked vs. unchecked exceptions
+D.Exception Propagation
+  --Propagating exceptions in a method chain
+  --Exception propagation in nested methods
+  --Declaring exceptions in method signatures
+E.Exception Handling Best Practices
+  --Proper use of try-catch blocks
+  --Logging and reporting exceptions
+  --Graceful error handling
+  --Handling specific exceptions
+  --Avoiding empty catch blocks
+  --Common Exceptions and their Causes
+F.Exception Handling in Object-Oriented Programming
+  --Exception handling in inheritance
+  --Overriding methods and exceptions
+  --Using super to handle exceptions
+  --Catching and rethrowing exceptions in subclasses
+G.Exception Handling in Multi-threaded Applications
+  --Exception handling in multi-threading
+  --Uncaught exception handlers
+  --Thread-specific exception handling
+H.Exception Handling and I/O Operations
+  --Handling file-related exceptions
+  --Exception handling with streams
+  --Dealing with I/O errors
+I.Exception Handling and Database Operations
+  --Handling database-related exceptions
+  --Transaction management and exceptions
+  --Connection pooling and exceptions
+J.Exception Handling in GUI Applications
+  --Exception handling in graphical user interfaces
+  --Handling event-driven exceptions
+  --UI-specific exception handling patterns
+

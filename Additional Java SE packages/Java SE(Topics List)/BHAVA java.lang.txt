@@ -1,0 +1,62 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.lang package
+
+A.Exploring java.lang package
+B.Object Class and Class:
+  --Object class methods and concepts
+  --Overriding equals(), hashCode(), and toString()
+  --The Class
+  --Reflection API
+C.Data Types and Wrappers
+  --Primitive data types 
+  --Wrapper classes 
+  --Conversion between wrappers and primitives
+  --Autoboxing and unboxing
+D.String Class
+  --String Creation and Manipulation
+  --String methods 
+  --String Comparison and Immutability
+  --More about String class
+E.Exception Handling
+  --Throwable, Exception, and Error classes
+  --try-catch-finally blocks
+  --Checked and uUnchecked exceptions
+  --More about Exception Handling
+F.Threading
+  --Thread class and Multithreading
+  --Thread Synchronization and Coordination
+  --Runnable Interface and Thread Pooling
+  --More about Multithreading
+G.System Class
+  --Standard Input/Output (System.out, System.in)
+  --Environment Variables and Properties
+  --System-Level Operations (exit, currentTimeMillis, etc.)
+H.Math Class
+  --Introduction
+  --Mathematical Operations and Functions
+  --More about Mathematical Operations
+I.Enumerations
+  --Enumerated Types and enum Keyword
+  --Enum methods and properties
+J.Runtime Environment
+  --Obtaining Runtime Information
+  --Memory Management and Garbage Collection
+  --System-level Operations (halt, exec, etc.)
+K.Security
+  --Cryptography and Secure Coding Practices
+  --Security Managers and Policies
+L.Other classes and concepts:
+  --Comparable and Comparator Interfaces
+  --Iterable and Iterator Interfaces
+  --StringBuffer class
+  --StringBuilder class  
+ 
+
+
+
+
+
+
+
+

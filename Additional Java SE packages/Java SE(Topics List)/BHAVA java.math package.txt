@@ -1,0 +1,32 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.math package
+
+A.Exploring to java.math package
+B.BigInteger
+  --Introduction
+  --Creation and initialization of BigInteger objects
+  --Arithmetic operations with BigInteger
+  --Comparison operations
+  --Bitwise operations
+  --Conversion to and from BigInteger 
+  --Common constants with BigInteger.
+C.BigDecimal
+  --Introduction
+  --Creation and initialization of BigDecimal objects 
+  --Arithmetic operations with BigDecimal
+  --Rounding operations using MathContext and RoundingMode.
+  --Comparison operations
+  --Conversion to and from BigDecimal 
+  --Common constants with BigDecimal.
+D.MathContext
+  --MathContext class Introduction 
+  --Creation and initialization of MathContext objects.
+  --Precision control using MathContext.
+E.RoundingMode
+  --RoundingMode enum 
+G.ArithmeticException
+  --ArithmeticException for BigInteger 
+  --ArithmeticException for BigDecimal.
+
+

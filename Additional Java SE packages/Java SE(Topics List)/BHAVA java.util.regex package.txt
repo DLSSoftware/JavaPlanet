@@ -1,0 +1,45 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.util.regex package
+
+A.The java.uitl.regex package
+  --Importance of java.util.regex 
+  --Exploring java.util.regex package
+B.Pattern and Matcher Class
+  --java.util.regex.Pattern
+  --java.util.Matcher
+  --Practice Programs on Pattern and Matcher classes 
+C.Character Classes and Quantifiers:
+  --Matches any single character within the square brackets ([abc])
+  --Matches any single character not within the square brackets ([^abc])
+  --Matches any single character except a newline (.)
+  --Matches zero or more occurrences of the preceding character or group (*)
+  --Matches one or more occurrences of the preceding character or group (+)
+  --Matches zero or one occurrence of the preceding character or group (?)
+  --Matches exactly n occurrences of the preceding character or group ({n})
+  --Matches n or more occurrences of the preceding character or group ({n,})
+  --Matches between n and m occurrences of the preceding character or group ({n,m})
+  --Practice Programs on Character Classes and Quantifiers
+D.Anchors and Boundaries:
+  --Matches the start of a line(^).
+  --Matches the end of a line($).
+  --Matches a word boundary(\b).
+  --Matches a non-word boundary(\B).
+E.Escape Sequences:
+  --Escapes a special character to be treated as a literal character(\).
+  --Matches a digit(0-9) (\d).
+  --Matches a non-digit(\D).
+  --Matches a word character (\w).
+  --Matches a non-word character(\W).
+  --Matches a whitespace character (\s)(space, tab, newline, etc.)
+  --Matches a non-whitespace character (\S).
+F.Boundary Matchers
+   --Matches the start of the input (\A).
+   --Matches the end of the input but ignores the final line terminator if present (\Z).
+   --Matches the end of the input (\z).
+G. More Practice on Regular Expressions
+   --Capturing Groups
+   --Backreferences
+   --Flags
+
+

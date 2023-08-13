@@ -1,0 +1,96 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+
+Main Heading -- java.sql package
+--------------------------
+A.Exploring java.sql Package
+B.JDBC Basics
+  --Understanding JDBC Architecture and Components.
+  --Setting up a JDBC Environment 
+  --JDBC Drivers
+  --DriverManager class
+  --Creating a Database Connection Using DriverManager
+C.Connection and DataSource
+  --Understanding Connection Interface
+  --Understanding DataSource Interface
+  --Establishing a Connection to a Database
+  --Using a Connection Pool and DataSource to Manage Connections Efficiently
+  --Configuring and Managing Connection Properties
+D.Statement and PreparedStatement
+  --Understanding Statement Interface
+  --Understanding PreparedStatement Interface
+  --Executing SQL Queries using Statement
+  --Preparing and Executing Parameterized SQL Queries Using PreparedStatement
+  --Handling Query Results
+E.ResultSet
+  --Understanding ResultSet Interface
+  --Retrieving and Navigating through Query Results Using ResultSet
+  --Accessing Data from the ResultSet Based on Column Names or Indices
+  --Performing Update Operations Using ResultSet
+F.Batch Processing
+  --Performing Batch Updates Using Statement 
+  --Performing Batch Updates Using PreparedStatement
+  --Understanding the Benefits of Batch Processing
+G.Transactions
+  --commit()/rollback() Methods
+  --Setting Transaction Isolation Levels
+H.CallableStatement
+  --Understanding CallableStatement
+  --Executing stored procedures using CallableStatement.
+H.Metadata
+  --Understanding ResultSetMetaData
+  --Retrieving Database Metadata 
+  --Extracting ResultSet Metadata Using ResultSetMetaData
+I.RowSet
+  --Understanding the RowSet Interface 
+  --RowSet Implentations 
+  --CachedRowSet
+  --WebRowSet
+  --JoinRowSet
+  --FilteredRowSet
+  --JdbcRowSet
+  --Working with disconnected data.
+J.Savepoint
+  --Using savepoints in transactions.
+  --Rolling back to savepoints.
+K.Handling SQL Exceptions
+  --Various types of SQLExceptions 
+
+Main Heading --Connecting JDBC Application with Different Databases
+--------------------------------------------------------------------
+A.Oracle Database
+  --Introduction to Oracle
+  --Understanding Oracle with JDBC
+  --Practice Programs on JDBC with Oracle
+B.MySQL Database
+  --Introduction to MySQL
+  --Understanding MySQL with JDBC
+  --Practice Programs on JDBC with MySQL
+C.PostgresSQL Database
+  --Introduction to PostgresSQL
+  --Understanding PostgresSQL with JDBC
+  --Practice Programs on JDBC with PostgresSQL
+D.SQLite Database
+  --Introduction to SQLite
+  --Understanding SQLite with JDBC
+  --Practice Programs on JDBC with SQLite
+E.SQLServer Database
+  --Introduction to SQLServer
+  --Understanding SQLServer with JDBC
+  --Practice Programs on JDBC with SQLServer
+F.H2 Database
+  --Introduction to H2
+  --Understanding H2 with JDBC
+  --Practice Programs on JDBC with H2
+G.MongoDB Database
+  --Introduction to MongoDB
+  --Understanding MongoDB with JDBC
+  --Practice Programs on JDBC with MongoDB
+H.Apache Derby 
+  --Introduction to Apache Derby
+  --Understanding Apache with JDBC
+  --Practice Programs on JDBC with Apache Derby
+I.Amazon Dynamo Database
+  --Introduction to Amazon DynamoDB 
+  --Understanding Amazon DynamoDB with JDBC
+  --Practice Programs on JDBC with Amazon DynamoDB

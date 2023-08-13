@@ -1,0 +1,76 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+Java Collection Framework
+
+A.Overview of the Collection Framework
+  --Introduction to the Collection Framework
+  --Benefits and advantages of using collections
+  --collection framework heirarchy
+B.Collection Interfaces
+  --Collection 
+  --List
+  --Set
+  --Queue
+  --Map
+C.List Interface and Implementations:
+  --ArrayList
+  --LinkedList
+  --Vector
+  --Stack
+D.Set Interface and Implementations:
+  --HashSet
+  --LinkedHashSet
+  --TreeSet
+E.Queue Interface and Implementations:
+  --PriorityQueue
+  --LinkedList
+  --ArrayDeque
+F.Map Interface and Implementations:
+  --HashMap
+  --LinkedHashMap
+  --TreeMap
+  --Hashtable
+G.Iterators and Iterables:
+  --Introduction to iterators
+  --Working with Iterator and ListIterator interfaces
+  --Using the enhanced for loop (for-each loop)
+  --Iterable interface and its usage
+H.Utility classes and Algorithms
+  --Introduction to Algorithms
+  --Collections class
+  --Arrays class 
+  --Sorting
+    (Collections.sort(),Arrays.sort())
+  --Searching
+    (Collections.binarySearch(),Arrays.binarySearch())
+  --Shuffling
+    (Collections.shuffle(),Copying,System.arraycopy())
+  --Reversing
+    (Collections.reverse())
+I.Synchronization
+  --Collections.synchronizedList()
+  --Collections.synchronizedSet()
+  --Collections.synchronizedMap()
+J.Concurrent collections
+  --ConcurrentHashMap
+  --ConcurrentLinkedQueue
+  --CopyOnWriteArrayList
+K.Performance considerations
+  --Choosing the right data structure based on requirements.
+  --Time and space complexity analysis of different operations.
+L.Custom collections
+  --Implementing custom collection classes.
+  --Implementing custom iterators 
+M.Stream API
+  --Using streams to process collections efficiently.
+  --Stream operations and transformations on collections
+N.Java 8 enhancements:
+  --Default and static methods in interfaces.
+  --Lambda expressions with collections.
+
+
+
+
+
+
+

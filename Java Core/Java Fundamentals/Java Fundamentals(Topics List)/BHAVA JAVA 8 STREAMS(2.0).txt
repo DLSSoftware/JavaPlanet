@@ -1,0 +1,40 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+Java 8 Streams
+A.Introduction to Streams
+  --Introduction to Streams
+  --What are Streams
+  --Stream API Verses Tradtional Iterations
+  --Streams Vs Collections
+  --Streams Creation
+B.Stream Operations
+  --(Intermediate and Terminal Operations)
+  --Introduction to Filtering Operations
+  --Filtering Operations
+  --Slicing Operations
+  --Mapping Operations
+  --Sorting Operations
+  --Finding and Matching Operations
+  --Reducing Operations
+  --Collecting elements with streams
+  --The Collector interaface
+  --Grouping Operations
+  --Partitioning Operations
+  --Lazy Evaluation and Short Circuting Operations
+  --Stream Pipelines and Chaining Operations
+  --Numerical Streams and Special Stream Operations
+  --Optional Class
+  --Practice Programs on Stream Operations 
+C.Parallel Data Processing
+  --Parallel Processing with streams
+  --Fork and Join Framework
+  --Spliterator Interface
+  --Implementing Spliterator
+  --Performance Considerations in Parallel Processing
+D.Streams Additional Concepts 
+  --Stream Error Handling
+  --Stream API Best Practices
+  --Stream API Limitations 
+  --Integration of Streams with existing Java API's
+  
+

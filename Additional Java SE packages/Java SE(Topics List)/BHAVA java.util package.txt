@@ -1,0 +1,63 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+java.util package
+
+A.Exploring java.util package
+B.The Collection Framework
+  --Collection Framework interfaces and classes
+C.Date and Time API (Java 8 and later)
+  --java.util.Date
+  --java.util.Calendar
+  --java.util.TimeZone
+  --java.util.LocalDate
+  --java.util.LocalTime
+  --java.util.LocalDateTime
+  --java.util.ZonedDateTime
+  --java.util.OffsetDateTime
+D.Random Number Generation
+  --java.util.Random
+E.BitSet
+  --java.util.BitSet
+F.Currency and Locale:
+  --java.util.Currency
+  --java.util.Locale
+G.StringTokenizer,Formatter, Scanner
+  --java.util.StringTokenizer
+  --java.util.Formatter
+  --java.util.Scanner
+H.Properties
+  --java.util.Properties
+I.UUID
+  --java.util.UUID
+J.StringJoiner
+  --java.util.StringJoiner
+K.Legacy Classes:
+  --java.util.Hashtable
+  --java.util.Vector
+  --java.util.Stack
+L.Observer Design Pattern
+  --java.util.Observable
+  --java.util.Observer
+M.java.util sub packages
+  --java.util.concurrent
+  --java.util.concurrent.atomic
+  --java.util.concurrent.locks
+  --java.util.logging
+  --java.util.function
+  --java.util.stream
+  --java.util.regex
+  --java.util.prefs
+  --java.util.spi
+  --java.util.zip
+  --java.util.jar
+ 
+ 
+
+
+
+
+
+
+
+
+
