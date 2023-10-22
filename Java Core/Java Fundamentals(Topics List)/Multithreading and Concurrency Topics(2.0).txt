@@ -1,0 +1,92 @@
+SRI RAMA JAYA RAMA JAYA JAYA RAMA
+**********************************
+JAVA MULTITHREADING,CONCURRENCY AND CONSISTENCY
+A.Basic Multithreading
+  ---Introduction
+  ---Importance of Multitasking and Multitrhreading
+  ---Multitasking Vs Multithreading 
+  ---How Java supports Multithreading?
+  ---Thread Life cycle
+  ---Java Multithreading API
+  ---Implementing Runnable Interface
+      (Syntax for Runnable Interface)   
+  ---Extending by Thread class
+      (Syntax for Thread class)
+  ---Thread class 
+     (Description,constructors,constants and methods)   
+  ---Thread class Demo program
+  ---Creating Threads
+  ---Implementing Runnable Interface
+  ---Extending by Thread class 
+  ---Using Executors
+  ---Creating Multiple Threads
+  ---Implementing by Runnable Interface
+  ---Extending by Thread class
+B.More Extensive Practice on Multithreading
+  ---Thread Priorities
+  ---Grouping Threads
+  ---Imporatance of join() method
+  ---Suspending and Resuming Threads
+  ---Determining Thread state
+  ---Deamon Threads
+C.Synchronization  
+  ---Race Conditions
+  ---Critical sections and mutual exclusion
+  ---Thread Synchronization
+  ---Thread Synchronization Implementation
+  ---Locking and Synchronized Collections
+  ---Shared Object
+  ---Thread safety utilities and Thread safe collections
+  ---Atomic Variables for Thread safe operations
+  ---Thread Local Concurrency
+  ---volatile keyword
+  ---Happens-Before Relationship
+  ---Practice Programs on Synchronization
+D.Thread communication
+  ---Inter-thread communication
+  ---Thread signaling and coordination
+  ---wait and notify mechanisms
+  ---Producer-Consumer problem
+  ---Blocking Queues
+  ---Condition Variables
+  ---Thread Coordination
+  ---Thread Interruption
+  ---Thread Deadlocks
+E.Thread Pooling
+  ---Thread Pools
+  ---Executor Framework
+  ---Executors and ExecutorService
+  ---ThreadPoolExecutor
+  ---ScheduledExecutorService
+F.Advanced Concurrency:
+  ---Concurrent Collections (ConcurrentHashMap, ConcurrentLinkedQueue, etc.)
+  ---ConcurrentMap interface and ConcurrentHashMap class
+  ---ConcurrentNavigableMap and ConcurrentSkipListMap
+  ---ConcurrentSet and CopyOnWriteArrayList
+  ---Atomic Operations and Classes
+  ---Read/Write Locks
+  ---Phaser and CyclicBarrier
+  ---CountDownLatch and Semaphore
+  --- Semaphore for Controlling and access of resources
+  ---Fork/Join Framework
+  ---Parallel Streams
+G.More and More on Multithreading   
+  ---Thread Signaling
+  ---Thread Interference
+  ---Memory Consistency
+  ---Thread Local Variables
+  ---Thread Local Concurrency
+  ---Thread Performance and Optimization
+  ---ThreadLocalRandom
+  ---Thread Dump and Monitoring
+  ---Thread Confinement
+H.Concurrent Programming Best Practices
+  ---Avoiding race conditions and deadlocks
+  ---Choosing the right synchronization mechanism
+  ---Using thread-safe data structures and utilities
+  ---Fine-grained locking and synchronization
+  ---Asynchronous programming
+  ---Callables and CompletableFuture
+  ---Java Memory Model and understanding memory consistency
+  ---Performance Considerations on Concurrent Programs
+  
