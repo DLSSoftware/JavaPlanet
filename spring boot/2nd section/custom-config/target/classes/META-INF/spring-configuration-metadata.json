@@ -1,0 +1,48 @@
+{
+  "groups": [
+    {
+      "name": "college",
+      "type": "com.example.collegeconfig.config.CollegeProperties",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties"
+    },
+    {
+      "name": "college.department",
+      "type": "com.example.collegeconfig.config.CollegeProperties$Department",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties",
+      "sourceMethod": "getDepartment()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "college.academic-year",
+      "type": "java.lang.String",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties"
+    },
+    {
+      "name": "college.code",
+      "type": "java.lang.String",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties"
+    },
+    {
+      "name": "college.department.code",
+      "type": "java.lang.String",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties$Department"
+    },
+    {
+      "name": "college.department.head",
+      "type": "java.lang.String",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties$Department"
+    },
+    {
+      "name": "college.department.name",
+      "type": "java.lang.String",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties$Department"
+    },
+    {
+      "name": "college.name",
+      "type": "java.lang.String",
+      "sourceType": "com.example.collegeconfig.config.CollegeProperties"
+    }
+  ],
+  "hints": []
+}

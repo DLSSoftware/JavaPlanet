@@ -1,0 +1,11 @@
+body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; }
+.container { max-width: 960px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+nav { display: flex; gap: 8px; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); margin-bottom: 12px; }
+.auth { max-width: 340px; margin: 60px auto; display: flex; flex-direction: column; gap: 10px; }
+input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+button { background: #1a73e8; color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+a { color: #1a73e8; cursor: pointer; font-size: 14px; }
+.error { color: #c62828; }

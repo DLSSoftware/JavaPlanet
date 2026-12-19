@@ -1,0 +1,10 @@
+# Settings shared by every database
+spring:
+  profiles:
+    active: postgres           # <-- CHANGE THIS to mysql or postgres to switch database
+  sql:
+    init:
+      mode: always        # run the schema file at startup
+
+server:
+  port: 8082

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Performance Monitoring Dashboard</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f8; color: #222; }
+  h1 { margin-top: 0; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .card { background: #fff; padding: 14px 18px; border-radius: 8px; min-width: 150px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .card .v { font-size: 24px; font-weight: bold; }
+  .card .k { font-size: 12px; color: #666; }
+  textarea { width: 100%; max-width: 700px; height: 60px; }
+  button { padding: 8px 16px; margin-top: 6px; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin-top: 10px; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; font-size: 13px; text-align: left; }
+  th { background: #263238; color: #fff; }
+  .ok { color: #1b7a2b; font-weight: bold; }
+  .bad { color: #b3261e; font-weight: bold; }
+  #msg { margin-left: 10px; color: #555; }
+</style>
+</head>
+<body>
+<h1>AI Performance Monitoring Dashboard</h1>
+
+<div class="cards" id="cards"></div>
+
+<h3>Send a prompt</h3>
+<textarea id="prompt" placeholder="Ask the AI something..."></textarea><br>
+<button onclick="send()">Send</button><span id="msg"></span>
+
+<h3>Recent AI calls</h3>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Time</th><th>Model</th><th>Prompt</th><th>Input</th><th>Output</th><th>Total</th><th>Latency (ms)</th><th>Status</th></tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+function cell(text, cls) {
+  const td = document.createElement('td');
+  td.textContent = text == null ? '' : text;
+  if (cls) td.className = cls;
+  return td;
+}
+
+async function load() {
+  const s = await (await fetch('/api/dashboard/summary')).json();
+  const cards = document.getElementById('cards');
+  cards.innerHTML = '';
+  const items = [
+    ['Total calls', s.totalCalls], ['Success rate %', s.successRatePercent],
+    ['Failed calls', s.failedCalls], ['Avg latency ms', s.averageLatencyMs],
+    ['P95 latency ms', s.p95LatencyMs], ['Max latency ms', s.maxLatencyMs],
+    ['Input tokens', s.totalInputTokens], ['Output tokens', s.totalOutputTokens],
+    ['Total tokens', s.totalTokens]
+  ];
+  items.forEach(([k, v]) => {
+    const d = document.createElement('div'); d.className = 'card';
+    const a = document.createElement('div'); a.className = 'v'; a.textContent = v;
+    const b = document.createElement('div'); b.className = 'k'; b.textContent = k;
+    d.appendChild(a); d.appendChild(b); cards.appendChild(d);
+  });
+
+  const recent = await (await fetch('/api/dashboard/recent')).json();
+  const rows = document.getElementById('rows');
+  rows.innerHTML = '';
+  recent.forEach(r => {
+    const tr = document.createElement('tr');
+    const prompt = (r.userPrompt || '').substring(0, 60);
+    [r.id, (r.createdAt || '').replace('T', ' ').substring(0, 19), r.modelName, prompt,
+     r.inputTokens, r.outputTokens, r.totalTokens, r.latencyMs]
+      .forEach(v => tr.appendChild(cell(v)));
+    tr.appendChild(cell(r.status, r.status === 'SUCCESS' ? 'ok' : 'bad'));
+    rows.appendChild(tr);
+  });
+}
+
+async function send() {
+  const prompt = document.getElementById('prompt').value;
+  const msg = document.getElementById('msg');
+  msg.textContent = 'Calling AI...';
+  const res = await fetch('/api/ai/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt })
+  });
+  msg.textContent = res.ok ? 'Done' : 'Call failed (logged as FAILED)';
+  load();
+}
+
+load();
+setInterval(load, 10000);
+</script>
+</body>
+</html>

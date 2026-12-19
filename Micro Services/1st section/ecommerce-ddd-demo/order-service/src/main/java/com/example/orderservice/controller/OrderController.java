@@ -1,0 +1,51 @@
+package com.example.orderservice.controller;
+
+import com.example.orderservice.entity.CustomerOrder;
+import com.example.orderservice.service.OrderService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/orders")
+public class OrderController {
+
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
+    // POST /api/orders
+    @PostMapping
+    public ResponseEntity<CustomerOrder> placeOrder(@RequestBody CustomerOrder order) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(orderService.placeOrder(order));
+    }
+
+    // GET /api/orders
+    @GetMapping
+    public List<CustomerOrder> getAllOrders() {
+        return orderService.getAllOrders();
+    }
+
+    // GET /api/orders/{id}
+    @GetMapping("/{id}")
+    public ResponseEntity<CustomerOrder> getOrderById(@PathVariable Long id) {
+        return orderService.getOrderById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // GET /api/orders/customer/{customerId}
+    @GetMapping("/customer/{customerId}")
+    public List<CustomerOrder> getOrdersByCustomer(@PathVariable Long customerId) {
+        return orderService.getOrdersByCustomer(customerId);
+    }
+}

@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    # Spring Boot builds a DataSource (HikariCP pool) from these values
+    url: jdbc:postgresql://localhost:5432/student_jdbc_db
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+  sql:
+    init:
+      mode: always        # runs schema.sql then data.sql at startup
+
+server:
+  port: 8082
+
+logging:
+  level:
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG   # prints every SQL statement

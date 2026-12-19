@@ -1,0 +1,35 @@
+server:
+  port: 8082
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: transaction-service
+  config:
+    import: optional:file:./secrets.properties,optional:configtree:/run/secrets/
+  datasource:
+    url: jdbc:mysql://localhost:3306/bank_transaction_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+app:
+  account-service:
+    url: http://localhost:8081
+  security:
+    internal-api-key: ${INTERNAL_API_KEY}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,configprops
+  endpoint:
+    env:
+      show-values: NEVER
+    configprops:
+      show-values: NEVER

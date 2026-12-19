@@ -1,0 +1,43 @@
+{
+  "realm": "university",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      { "name": "STUDENT" },
+      { "name": "PROFESSOR" },
+      { "name": "ADMIN" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "university-client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:3000/*", "http://localhost:8081/*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin1", "enabled": true, "emailVerified": true,
+      "firstName": "Anita", "lastName": "Admin", "email": "admin1@university.edu",
+      "credentials": [{ "type": "password", "value": "admin123", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "prof1", "enabled": true, "emailVerified": true,
+      "firstName": "Pavan", "lastName": "Professor", "email": "prof1@university.edu",
+      "credentials": [{ "type": "password", "value": "prof123", "temporary": false }],
+      "realmRoles": ["PROFESSOR"]
+    },
+    {
+      "username": "student1", "enabled": true, "emailVerified": true,
+      "firstName": "Ravi", "lastName": "Kumar", "email": "student1@university.edu",
+      "credentials": [{ "type": "password", "value": "student123", "temporary": false }],
+      "realmRoles": ["STUDENT"]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+server:
+  port: 8081
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: account-service
+  config:
+    # Secrets are NOT written in this file. They are imported from:
+    #  1. ./secrets.properties (local file, git-ignored)
+    #  2. /run/secrets/ (Docker / Kubernetes mounted secrets)
+    # OS environment variables override both.
+    import: optional:file:./secrets.properties,optional:configtree:/run/secrets/
+  datasource:
+    url: jdbc:mysql://localhost:3306/bank_account_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+app:
+  security:
+    encryption-key: tZROu8BM6azr73a471XgYWahtB/1p3h7JbkFLzbdVqU=
+    internal-api-key: 750de16c5bf794111c26bd5b77ec09f3ef38cb0c384be5e9
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,configprops
+  endpoint:
+    env:
+      show-values: NEVER
+    configprops:
+      show-values: NEVER

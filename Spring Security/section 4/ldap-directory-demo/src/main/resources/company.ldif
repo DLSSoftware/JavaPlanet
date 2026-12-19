@@ -1,0 +1,92 @@
+dn: dc=company,dc=com
+objectclass: top
+objectclass: domain
+objectclass: extensibleObject
+dc: company
+
+dn: ou=people,dc=company,dc=com
+objectclass: top
+objectclass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=company,dc=com
+objectclass: top
+objectclass: organizationalUnit
+ou: groups
+
+dn: uid=rahul,ou=people,dc=company,dc=com
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+cn: Rahul Sharma
+sn: Sharma
+uid: rahul
+mail: rahul.sharma@company.com
+title: Software Engineer
+departmentNumber: Engineering
+telephoneNumber: +91-9000000001
+userPassword: rahul123
+
+dn: uid=priya,ou=people,dc=company,dc=com
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+cn: Priya Nair
+sn: Nair
+uid: priya
+mail: priya.nair@company.com
+title: Engineering Manager
+departmentNumber: Engineering
+telephoneNumber: +91-9000000002
+userPassword: priya123
+
+dn: uid=anita,ou=people,dc=company,dc=com
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+cn: Anita Desai
+sn: Desai
+uid: anita
+mail: anita.desai@company.com
+title: HR Manager
+departmentNumber: Human Resources
+telephoneNumber: +91-9000000003
+userPassword: anita123
+
+dn: uid=vikram,ou=people,dc=company,dc=com
+objectclass: top
+objectclass: person
+objectclass: organizationalPerson
+objectclass: inetOrgPerson
+cn: Vikram Singh
+sn: Singh
+uid: vikram
+mail: vikram.singh@company.com
+title: Accountant
+departmentNumber: Finance
+telephoneNumber: +91-9000000004
+userPassword: vikram123
+
+dn: cn=EMPLOYEE,ou=groups,dc=company,dc=com
+objectclass: top
+objectclass: groupOfUniqueNames
+cn: EMPLOYEE
+uniqueMember: uid=rahul,ou=people,dc=company,dc=com
+uniqueMember: uid=priya,ou=people,dc=company,dc=com
+uniqueMember: uid=anita,ou=people,dc=company,dc=com
+uniqueMember: uid=vikram,ou=people,dc=company,dc=com
+
+dn: cn=MANAGER,ou=groups,dc=company,dc=com
+objectclass: top
+objectclass: groupOfUniqueNames
+cn: MANAGER
+uniqueMember: uid=priya,ou=people,dc=company,dc=com
+
+dn: cn=HR_ADMIN,ou=groups,dc=company,dc=com
+objectclass: top
+objectclass: groupOfUniqueNames
+cn: HR_ADMIN
+uniqueMember: uid=anita,ou=people,dc=company,dc=com

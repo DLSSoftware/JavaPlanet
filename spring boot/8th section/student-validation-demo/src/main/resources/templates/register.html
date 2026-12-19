@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 30px; }
+        .card { max-width: 520px; margin: auto; background: #fff; padding: 25px 30px; border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+        h2 { margin-top: 0; }
+        label.title { display: block; margin: 14px 0 5px; font-weight: bold; }
+        input[type=text], input[type=email], input[type=number], select {
+            width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #bbb; border-radius: 4px; }
+        .err { color: #b91c1c; font-size: 13px; display: block; margin-top: 4px; }
+        input.invalid, select.invalid { border-color: #b91c1c; background: #fef2f2; }
+        button { margin-top: 20px; padding: 10px 22px; background: #2563eb; color: #fff; border: 0;
+                 border-radius: 4px; cursor: pointer; font-size: 15px; }
+        a { color: #2563eb; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Student Registration</h2>
+
+    <!-- novalidate turns off the browser's own checks so the server-side messages are visible -->
+    <form th:action="@{/students/register}" th:object="${student}" method="post" novalidate>
+
+        <label class="title">Full Name</label>
+        <input type="text" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'invalid'">
+        <span class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+
+        <label class="title">Email</label>
+        <input type="text" th:field="*{email}" th:classappend="${#fields.hasErrors('email')} ? 'invalid'">
+        <span class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+        <label class="title">Age</label>
+        <input type="text" th:field="*{age}" th:classappend="${#fields.hasErrors('age')} ? 'invalid'">
+        <span class="err" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></span>
+
+        <label class="title">Mobile Number</label>
+        <input type="text" th:field="*{mobile}" th:classappend="${#fields.hasErrors('mobile')} ? 'invalid'">
+        <span class="err" th:if="${#fields.hasErrors('mobile')}" th:errors="*{mobile}"></span>
+
+        <label class="title">Course</label>
+        <select th:field="*{course}" th:classappend="${#fields.hasErrors('course')} ? 'invalid'">
+            <option value="">-- Select Course --</option>
+            <option th:each="c : ${courseOptions}" th:value="${c}" th:text="${c}"></option>
+        </select>
+        <span class="err" th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></span>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p><a th:href="@{/students}">View registered students</a></p>
+</div>
+</body>
+</html>

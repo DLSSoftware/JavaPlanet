@@ -1,0 +1,10 @@
+# Used by repository and integration tests (@ActiveProfiles("test")).
+# A separate MySQL database keeps test data away from the real data.
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/department_test_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

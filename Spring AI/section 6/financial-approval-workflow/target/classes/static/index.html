@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Financial Approval and Audit Workflow</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f8; color: #222; }
+  .box { background: #fff; padding: 14px 16px; border-radius: 8px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  input, select, textarea { padding: 6px; margin: 4px 6px 4px 0; }
+  textarea { width: 100%; max-width: 640px; box-sizing: border-box; }
+  button { padding: 6px 12px; cursor: pointer; margin-right: 6px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin-top: 8px; }
+  th, td { border: 1px solid #ddd; padding: 5px 7px; font-size: 12px; text-align: left; vertical-align: top; }
+  th { background: #263238; color: #fff; }
+  #msg { color: #1b5e20; margin-top: 8px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>AI Financial Approval and Audit Workflow</h1>
+
+<div class="box">
+  <h3>1. Ask the AI assistant</h3>
+  <input id="requestedBy" value="alice" placeholder="your name">
+  <textarea id="request" rows="2">Pay invoice INV-101</textarea><br>
+  <button onclick="submitRequest()">Send request</button>
+  <div id="msg"></div>
+</div>
+
+<div class="box">
+  <h3>2. Pending approvals (human decision)</h3>
+  <input id="approver" value="bob" placeholder="approver name">
+  <select id="role"><option>MANAGER</option><option>DIRECTOR</option></select>
+  <input id="comment" placeholder="comment">
+  <table><thead><tr><th>ID</th><th>Requested by</th><th>Tool</th><th>Arguments</th><th>Amount</th><th>Needs</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody id="approvals"></tbody></table>
+</div>
+
+<div class="box">
+  <h3>Accounts and invoices</h3>
+  <table><thead><tr><th>Account</th><th>Balance</th></tr></thead><tbody id="accounts"></tbody></table>
+  <table><thead><tr><th>Invoice</th><th>Vendor</th><th>Amount</th><th>Status</th></tr></thead><tbody id="invoices"></tbody></table>
+</div>
+
+<div class="box">
+  <h3>Audit log (latest 50)</h3>
+  <table><thead><tr><th>ID</th><th>Time</th><th>Event</th><th>Actor</th><th>Approval</th><th>Details</th></tr></thead>
+  <tbody id="audit"></tbody></table>
+</div>
+
+<script>
+function td(text) { const c = document.createElement('td'); c.textContent = text == null ? '' : text; return c; }
+function fill(id, rows, fields) {
+  const body = document.getElementById(id); body.innerHTML = '';
+  rows.forEach(r => { const tr = document.createElement('tr'); fields.forEach(f => tr.appendChild(td(r[f]))); body.appendChild(tr); });
+}
+
+async function loadAll() {
+  fill('accounts', await (await fetch('/api/finance/accounts')).json(), ['name', 'balance']);
+  fill('invoices', await (await fetch('/api/finance/invoices')).json(), ['invoiceNumber', 'vendorName', 'amount', 'status']);
+
+  const approvals = await (await fetch('/api/workflow/approvals')).json();
+  const body = document.getElementById('approvals'); body.innerHTML = '';
+  approvals.forEach(a => {
+    const tr = document.createElement('tr');
+    ['id', 'requestedBy', 'toolName', 'toolArguments', 'amount', 'requiredRole', 'status'].forEach(f => tr.appendChild(td(a[f])));
+    const act = document.createElement('td');
+    if (a.status === 'PENDING') {
+      const ok = document.createElement('button'); ok.textContent = 'Approve'; ok.onclick = () => decide(a.id, 'APPROVE');
+      const no = document.createElement('button'); no.textContent = 'Reject'; no.onclick = () => decide(a.id, 'REJECT');
+      act.appendChild(ok); act.appendChild(no);
+    } else { act.textContent = a.executionResult || a.decisionComment || ''; }
+    tr.appendChild(act); body.appendChild(tr);
+  });
+
+  const audit = await (await fetch('/api/workflow/audit')).json();
+  const ab = document.getElementById('audit'); ab.innerHTML = '';
+  audit.forEach(e => {
+    const tr = document.createElement('tr');
+    tr.appendChild(td(e.id)); tr.appendChild(td((e.createdAt || '').replace('T', ' ').substring(0, 19)));
+    tr.appendChild(td(e.eventType)); tr.appendChild(td(e.actor)); tr.appendChild(td(e.approvalId)); tr.appendChild(td(e.details));
+    ab.appendChild(tr);
+  });
+}
+
+async function submitRequest() {
+  const msg = document.getElementById('msg'); msg.textContent = 'Asking the AI...';
+  const res = await fetch('/api/workflow/requests', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ request: document.getElementById('request').value, requestedBy: document.getElementById('requestedBy').value })
+  });
+  const data = await res.json();
+  msg.textContent = res.ok ? data.message : ('Error: ' + (data.message || res.status));
+  loadAll();
+}
+
+async function decide(id, decision) {
+  const res = await fetch('/api/workflow/approvals/' + id + '/decision', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ decision, approver: document.getElementById('approver').value,
+      role: document.getElementById('role').value, comment: document.getElementById('comment').value })
+  });
+  const data = await res.json();
+  document.getElementById('msg').textContent = res.ok ? ('Request ' + id + ' is now ' + data.status) : ('Not allowed: ' + (data.message || res.status));
+  loadAll();
+}
+
+loadAll();
+</script>
+</body>
+</html>

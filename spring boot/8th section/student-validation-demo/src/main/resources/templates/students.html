@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Students</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 30px; }
+        .card { max-width: 900px; margin: auto; background: #fff; padding: 25px 30px; border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; font-size: 14px; }
+        th { background: #2563eb; color: #fff; }
+        .msg { background: #dcfce7; color: #166534; padding: 10px 14px; border-radius: 4px; }
+        a { color: #2563eb; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Registered Students</h2>
+
+    <div class="msg" th:if="${message}" th:text="${message}"></div>
+
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Mobile</th><th>Course</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.name}"></td>
+            <td th:text="${s.email}"></td>
+            <td th:text="${s.age}"></td>
+            <td th:text="${s.mobile}"></td>
+            <td th:text="${s.course}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(students)}">
+            <td colspan="6">No students registered yet.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/students/register}">Register another student</a></p>
+</div>
+</body>
+</html>

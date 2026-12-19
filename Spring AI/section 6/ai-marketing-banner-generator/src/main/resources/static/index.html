@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Marketing Asset and Banner Generator</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f8; color: #222; }
+  .form { background: #fff; padding: 16px; border-radius: 8px; max-width: 640px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  label { display: block; margin-top: 10px; font-size: 13px; color: #555; }
+  input, select, textarea { width: 100%; padding: 7px; box-sizing: border-box; }
+  button { margin-top: 14px; padding: 9px 18px; cursor: pointer; }
+  #msg { margin-left: 10px; color: #555; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+  .item { background: #fff; padding: 8px; border-radius: 8px; width: 260px; box-shadow: 0 1px 3px rgba(0,0,0,.12); font-size: 12px; }
+  .item img { width: 100%; border-radius: 4px; }
+  .bad { color: #b3261e; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>AI Marketing Asset and Banner Generator</h1>
+
+<div class="form">
+  <label>Brand</label><input id="brand" value="GreenLeaf Organics">
+  <label>Product</label><input id="product" value="cold-pressed green juice">
+  <label>Asset type</label>
+  <select id="assetType">
+    <option value="BANNER">BANNER (1536x1024)</option>
+    <option value="SOCIAL_POST">SOCIAL_POST (1024x1024)</option>
+    <option value="POSTER">POSTER (1024x1536)</option>
+  </select>
+  <label>Idea</label>
+  <textarea id="idea" rows="3">Fresh green juice bottles on a wooden table with morning sunlight and fruits around</textarea>
+  <label>Style (optional)</label><input id="style" value="bright, modern, minimal">
+  <label>Quality</label>
+  <select id="quality"><option>low</option><option selected>medium</option><option>high</option></select>
+  <button onclick="generate()">Generate</button><span id="msg"></span>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+function item(a) {
+  const d = document.createElement('div'); d.className = 'item';
+  if (a.status === 'SUCCESS' && a.imageFile) {
+    const img = document.createElement('img'); img.src = '/api/assets/' + a.id + '/image'; d.appendChild(img);
+  } else if (a.status === 'SUCCESS' && a.imageUrl) {
+    const img = document.createElement('img'); img.src = a.imageUrl; d.appendChild(img);
+  } else {
+    const e = document.createElement('div'); e.className = 'bad'; e.textContent = 'FAILED: ' + (a.errorMessage || ''); d.appendChild(e);
+  }
+  const t = document.createElement('div');
+  t.textContent = '#' + a.id + ' ' + a.assetType + ' | ' + a.modelName + ' | ' + a.size + ' | ' + a.quality + ' | ' + a.latencyMs + ' ms';
+  d.appendChild(t);
+  return d;
+}
+
+async function load() {
+  const list = await (await fetch('/api/assets')).json();
+  const g = document.getElementById('gallery');
+  g.innerHTML = '';
+  list.forEach(a => g.appendChild(item(a)));
+}
+
+async function generate() {
+  const msg = document.getElementById('msg');
+  msg.textContent = 'Generating... this can take up to a minute';
+  const body = {
+    brand: document.getElementById('brand').value,
+    product: document.getElementById('product').value,
+    assetType: document.getElementById('assetType').value,
+    idea: document.getElementById('idea').value,
+    style: document.getElementById('style').value,
+    quality: document.getElementById('quality').value
+  };
+  const res = await fetch('/api/assets/generate', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  msg.textContent = res.ok ? 'Done' : 'Failed (saved as FAILED, see the gallery)';
+  load();
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Public + profile endpoints of the auth service
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/auth/**
+        # Ticket endpoints (JWT required, enforced by JwtGatewayFilter)
+        - id: ticket-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/tickets/**
+
+# Same secret as auth-service and ticket-service
+jwt:
+  secret: KhlX/MCa8wDXTFSZQj48TimDCxgxMEbHc9DE5oJc1QU=

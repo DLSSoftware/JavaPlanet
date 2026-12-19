@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Clickjacking Test Page (Attacker Site)</title>
+</head>
+<body>
+    <h2>Clickjacking Test Page (acts as the attacker's page)</h2>
+    <p>This page tries to embed the bank's statement page inside an iframe.
+       When the security headers work, the frame below stays empty or shows a
+       "refused to connect" message, so the attacker cannot overlay hidden buttons on it.</p>
+    <iframe src="/api/pages/statement" width="700" height="300"></iframe>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "realm": "iam-realm",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Full access" },
+      { "name": "MANAGER", "description": "Read access to client applications" },
+      { "name": "USER", "description": "Basic authenticated user" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "iam-client",
+      "name": "IAM Demo Client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice", "enabled": true, "email": "alice@example.com", "emailVerified": true,
+      "firstName": "Alice", "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "alice123", "temporary": false }],
+      "realmRoles": ["ADMIN", "USER"]
+    },
+    {
+      "username": "bob", "enabled": true, "email": "bob@example.com", "emailVerified": true,
+      "firstName": "Bob", "lastName": "Manager",
+      "credentials": [{ "type": "password", "value": "bob123", "temporary": false }],
+      "realmRoles": ["MANAGER", "USER"]
+    },
+    {
+      "username": "carol", "enabled": true, "email": "carol@example.com", "emailVerified": true,
+      "firstName": "Carol", "lastName": "User",
+      "credentials": [{ "type": "password", "value": "carol123", "temporary": false }],
+      "realmRoles": ["USER"]
+    }
+  ]
+}

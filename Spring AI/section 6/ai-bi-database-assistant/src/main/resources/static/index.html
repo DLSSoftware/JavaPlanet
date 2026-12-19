@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Business Intelligence Assistant</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #1f2933; }
+  header { background: #1f3a5f; color: #fff; padding: 16px 24px; }
+  main { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+  .card { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); margin-bottom: 16px; }
+  textarea { width: 100%; padding: 10px; box-sizing: border-box; font-size: 15px; }
+  button { padding: 9px 16px; background: #1f3a5f; color: #fff; border: 0; border-radius: 6px; cursor: pointer; margin-right: 6px; }
+  button.light { background: #e5e7eb; color: #111; }
+  button:disabled { opacity: .6; }
+  .chips button { background: #e8eef7; color: #1f3a5f; margin: 4px 4px 0 0; font-size: 13px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; }
+  th { background: #f0f3f8; }
+  .wrap { overflow-x: auto; }
+  .status { font-weight: bold; }
+  .BLOCKED, .FAILED { color: #b00020; }
+  .SUCCESS, .PREVIEW { color: #1b7f3b; }
+  label { font-size: 14px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<header><h2>AI-Powered Business Intelligence &amp; Database Assistant</h2></header>
+<main>
+  <div class="card">
+    <textarea id="q" rows="3" placeholder="Ask a question about your business data"></textarea>
+    <div class="chips">
+      <button type="button">Top 5 customers by revenue</button>
+      <button type="button">Monthly revenue for 2026</button>
+      <button type="button">Which product category sells the most?</button>
+      <button type="button">How many orders were cancelled per channel?</button>
+      <button type="button">Average order value by country</button>
+    </div>
+    <p>
+      <button id="run">Run</button>
+      <button id="preview" class="light">Preview SQL only</button>
+      <label><input type="checkbox" id="sum" checked> Summarize result</label>
+    </p>
+  </div>
+
+  <div id="out"></div>
+
+  <div class="card">
+    <b>Recent questions</b>
+    <div class="wrap" id="hist"></div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $('q').value = b.textContent; });
+
+async function ask(preview) {
+  const question = $('q').value.trim();
+  if (!question) return;
+  $('run').disabled = $('preview').disabled = true;
+  $('out').innerHTML = '<div class="card">Working...</div>';
+  try {
+    const res = await fetch(preview ? '/api/ask/preview' : '/api/ask', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, summarize: $('sum').checked })
+    });
+    const d = await res.json();
+    if (!res.ok) { $('out').innerHTML = '<div class="card BLOCKED">' + esc(d.error) + '</div>'; return; }
+    let html = '<div class="card"><span class="status ' + d.status + '">' + d.status + '</span> &middot; '
+             + d.rowCount + ' rows &middot; ' + d.latencyMs + ' ms';
+    if (d.error) html += '<p class="BLOCKED">' + esc(d.error) + '</p>';
+    if (d.sql) html += '<pre>' + esc(d.sql) + '</pre>';
+    if (d.summary) html += '<p><b>Summary:</b> ' + esc(d.summary) + '</p>';
+    if (d.rows && d.rows.length) {
+      html += '<div class="wrap"><table><tr>' + d.columns.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr>'
+            + d.rows.map(r => '<tr>' + d.columns.map(c => '<td>' + esc(r[c]) + '</td>').join('') + '</tr>').join('')
+            + '</table></div>';
+    }
+    $('out').innerHTML = html + '</div>';
+  } catch (e) {
+    $('out').innerHTML = '<div class="card BLOCKED">Request failed: ' + esc(e) + '</div>';
+  }
+  $('run').disabled = $('preview').disabled = false;
+  loadHistory();
+}
+
+async function loadHistory() {
+  const rows = await (await fetch('/api/history')).json();
+  $('hist').innerHTML = '<table><tr><th>#</th><th>Question</th><th>Status</th><th>Rows</th><th>ms</th></tr>'
+    + rows.map(r => '<tr><td>' + r.id + '</td><td>' + esc(r.question) + '</td><td class="' + r.status + '">'
+    + r.status + '</td><td>' + (r.row_count ?? '') + '</td><td>' + (r.latency_ms ?? '') + '</td></tr>').join('') + '</table>';
+}
+
+$('run').onclick = () => ask(false);
+$('preview').onclick = () => ask(true);
+loadHistory();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #999; padding: 8px 14px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h2>Student List</h2>
+    <a th:href="@{/students/new}">+ Add Student</a>
+
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Action</th>
+        </tr>
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.name}"></td>
+            <td th:text="${s.email}"></td>
+            <td th:text="${s.course}"></td>
+            <td>
+                <form th:action="@{/students/{id}/delete(id=${s.id})}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(students)}">No students yet.</p>
+</body>
+</html>

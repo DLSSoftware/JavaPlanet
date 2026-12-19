@@ -1,0 +1,83 @@
+# ===== Default (development) settings =====
+server:
+  port: 8443                       # HTTPS port
+  shutdown: graceful               # finish running requests before stopping
+  ssl:
+    enabled: true
+    key-store: ${KEYSTORE_PATH:file:./certs/keystore.p12}
+    key-store-type: PKCS12
+    key-store-password: ${KEYSTORE_PASSWORD:changeit}
+    key-alias: ${KEYSTORE_ALIAS:securedapp}
+    protocol: TLS
+    enabled-protocols: TLSv1.3,TLSv1.2     # old SSL/TLS versions are disabled
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+spring:
+  application:
+    name: production-ready-app
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/${DB_NAME:productiondb}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized    # anonymous users see only UP / DOWN
+      roles: OPS
+      probes:
+        enabled: true                  # /actuator/health/liveness and /readiness
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Production-Ready Enterprise Application
+    description: Spring Security production deployment and monitoring demo
+
+app:
+  http-redirect:
+    enabled: true                      # port 8080 redirects to https
+  bootstrap-password: ${BOOTSTRAP_PASSWORD:Change-Me-2024!}   # initial password of seeded users (dev default)
+
+---
+# ===== Production profile: java -jar app.jar --spring.profiles.active=prod =====
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    password: ${DB_PASSWORD}           # no default: the application refuses to start if it is missing
+  jpa:
+    hibernate:
+      ddl-auto: validate               # production never changes the schema automatically
+
+server:
+  ssl:
+    key-store-password: ${KEYSTORE_PASSWORD}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+app:
+  bootstrap-password: ${BOOTSTRAP_PASSWORD}

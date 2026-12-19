@@ -1,0 +1,4 @@
+target/
+generated-images/
+.idea/
+*.iml

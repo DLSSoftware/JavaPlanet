@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+logs/
+certs/
+*.p12
+*.jks

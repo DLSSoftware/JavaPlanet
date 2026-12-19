@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hospital Staff Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eaf3f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #fff; padding: 32px; width: 320px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+        h2 { margin: 0; color: #0b5d82; }
+        .sub { color: #666; margin: 4px 0 18px; }
+        label { display: block; margin-top: 12px; font-size: 14px; }
+        input { width: 100%; padding: 9px; margin-top: 4px; box-sizing: border-box; border: 1px solid #bbb; border-radius: 5px; }
+        button { width: 100%; margin-top: 18px; padding: 10px; background: #0b5d82; color: #fff; border: 0; border-radius: 5px; font-size: 15px; cursor: pointer; }
+        .msg { padding: 8px; border-radius: 5px; font-size: 14px; margin-bottom: 8px; }
+        .error { background: #fde2e2; color: #a12626; }
+        .ok { background: #dff3e3; color: #206a32; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Hospital Management Portal</h2>
+    <p class="sub">Staff Login</p>
+
+    <div class="msg error" th:if="${param.error}">Invalid username or password.</div>
+    <div class="msg ok" th:if="${param.logout}">You have been logged out successfully.</div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>

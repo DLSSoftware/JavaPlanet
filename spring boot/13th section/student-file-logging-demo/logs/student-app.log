@@ -1,0 +1,75 @@
+2026-10-11 10:38:25.161 | INFO  | main | c.e.f.FileLoggingApplication | Starting FileLoggingApplication using Java 17 with PID 4368 (D:\spring boot\13th section\student-file-logging-demo\target\classes started by dudek in D:\spring boot\13th section\student-file-logging-demo)
+2026-10-11 10:38:25.164 | DEBUG | main | c.e.f.FileLoggingApplication | Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-10-11 10:38:25.166 | INFO  | main | c.e.f.FileLoggingApplication | No active profile set, falling back to 1 default profile: "default"
+2026-10-11 10:38:26.133 | INFO  | main | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-11 10:38:26.198 | INFO  | main | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 55 ms. Found 1 JPA repository interface.
+2026-10-11 10:38:27.071 | INFO  | main | o.s.b.w.e.tomcat.TomcatWebServer | Tomcat initialized with port 8080 (http)
+2026-10-11 10:38:27.092 | INFO  | main | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-10-11 10:38:27.092 | INFO  | main | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-10-11 10:38:27.167 | INFO  | main | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-10-11 10:38:27.167 | INFO  | main | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 1923 ms
+2026-10-11 10:38:27.350 | INFO  | main | o.h.jpa.internal.util.LogHelper | HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-10-11 10:38:27.425 | INFO  | main | org.hibernate.Version | HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-10-11 10:38:27.472 | INFO  | main | o.h.c.i.RegionFactoryInitiator | HHH000026: Second-level cache disabled
+2026-10-11 10:38:27.723 | INFO  | main | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-11 10:38:27.750 | INFO  | main | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-10-11 10:38:28.276 | INFO  | main | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@8b670c0
+2026-10-11 10:38:28.278 | INFO  | main | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-10-11 10:38:29.264 | INFO  | main | o.h.e.t.j.p.i.JtaPlatformInitiator | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-11 10:38:29.476 | INFO  | main | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-11 10:38:29.826 | WARN  | main | o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-10-11 10:38:30.176 | WARN  | main | o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext | Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-10-11 10:38:30.177 | INFO  | main | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-11 10:38:30.179 | INFO  | main | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-10-11 10:38:30.189 | INFO  | main | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-10-11 10:38:30.204 | INFO  | main | o.s.b.a.l.ConditionEvaluationReportLogger | 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-10-11 10:38:30.218 | ERROR | main | o.s.b.d.LoggingFailureAnalysisReporter | 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-10-11 10:38:57.805 | INFO  | main | c.e.f.FileLoggingApplication | Starting FileLoggingApplication using Java 17 with PID 3180 (D:\spring boot\13th section\student-file-logging-demo\target\classes started by dudek in D:\spring boot\13th section\student-file-logging-demo)
+2026-10-11 10:38:57.808 | DEBUG | main | c.e.f.FileLoggingApplication | Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-10-11 10:38:57.810 | INFO  | main | c.e.f.FileLoggingApplication | No active profile set, falling back to 1 default profile: "default"
+2026-10-11 10:38:58.980 | INFO  | main | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-11 10:38:59.037 | INFO  | main | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+2026-10-11 10:38:59.635 | INFO  | main | o.s.b.w.e.tomcat.TomcatWebServer | Tomcat initialized with port 8082 (http)
+2026-10-11 10:38:59.650 | INFO  | main | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-10-11 10:38:59.651 | INFO  | main | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-10-11 10:38:59.714 | INFO  | main | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-10-11 10:38:59.714 | INFO  | main | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 1674 ms
+2026-10-11 10:38:59.919 | INFO  | main | o.h.jpa.internal.util.LogHelper | HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-10-11 10:39:00.030 | INFO  | main | org.hibernate.Version | HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-10-11 10:39:00.104 | INFO  | main | o.h.c.i.RegionFactoryInitiator | HHH000026: Second-level cache disabled
+2026-10-11 10:39:00.472 | INFO  | main | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-11 10:39:00.508 | INFO  | main | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-10-11 10:39:00.938 | INFO  | main | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@8b670c0
+2026-10-11 10:39:00.941 | INFO  | main | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-10-11 10:39:02.023 | INFO  | main | o.h.e.t.j.p.i.JtaPlatformInitiator | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-11 10:39:02.132 | INFO  | main | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-11 10:39:02.499 | WARN  | main | o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-10-11 10:39:02.882 | INFO  | main | o.s.b.w.e.tomcat.TomcatWebServer | Tomcat started on port 8082 (http) with context path ''
+2026-10-11 10:39:02.890 | INFO  | main | c.e.f.FileLoggingApplication | Started FileLoggingApplication in 5.715 seconds (process running for 6.411)
+2026-10-11 10:40:01.877 | INFO  | http-nio-8082-exec-1 | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-11 10:40:01.880 | INFO  | http-nio-8082-exec-1 | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-10-11 10:40:01.894 | INFO  | http-nio-8082-exec-1 | o.s.web.servlet.DispatcherServlet | Completed initialization in 13 ms
+2026-10-11 10:40:02.199 | INFO  | http-nio-8082-exec-1 | c.e.f.controller.StudentController | POST /students called
+2026-10-11 10:40:02.210 | INFO  | http-nio-8082-exec-1 | c.e.f.service.StudentService | Creating student with email=ravi@example.com
+2026-10-11 10:40:02.582 | WARN  | http-nio-8082-exec-1 | c.e.f.service.StudentService | Create rejected - email already exists: ravi@example.com
+2026-10-11 10:40:20.042 | INFO  | http-nio-8082-exec-4 | c.e.f.controller.StudentController | POST /students called
+2026-10-11 10:40:20.042 | INFO  | http-nio-8082-exec-4 | c.e.f.service.StudentService | Creating student with email=ramu@example.com
+2026-10-11 10:40:20.203 | INFO  | http-nio-8082-exec-4 | c.e.f.service.StudentService | Student created successfully with id=6
+2026-10-11 10:47:05.343 | INFO  | SpringApplicationShutdownHook | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-11 10:47:05.600 | INFO  | SpringApplicationShutdownHook | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-10-11 10:47:05.880 | INFO  | SpringApplicationShutdownHook | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.

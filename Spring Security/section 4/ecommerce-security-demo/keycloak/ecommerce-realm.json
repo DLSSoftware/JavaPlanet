@@ -1,0 +1,37 @@
+{
+  "realm": "ecommerce-realm",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "Manages customers, products and payments" },
+      { "name": "CUSTOMER", "description": "Places and views own orders" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ecommerce-client",
+      "name": "E-Commerce Client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin1", "enabled": true, "email": "admin1@example.com", "emailVerified": true,
+      "firstName": "Anita", "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "admin123", "temporary": false }],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "john", "enabled": true, "email": "john@example.com", "emailVerified": true,
+      "firstName": "John", "lastName": "Customer",
+      "credentials": [{ "type": "password", "value": "john123", "temporary": false }],
+      "realmRoles": ["CUSTOMER"]
+    }
+  ]
+}

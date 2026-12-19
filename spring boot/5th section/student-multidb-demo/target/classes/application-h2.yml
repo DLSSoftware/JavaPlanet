@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:student_multidb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      platform: h2          # loads schema-h2.sql
+  h2:
+    console:
+      enabled: true         # browser console at /h2-console
